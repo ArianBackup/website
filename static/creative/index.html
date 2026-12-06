@@ -105,6 +105,14 @@ a { color: inherit; }
     border: 1px solid #d8d5cf; background: #fbfaf8; white-space: nowrap;
 }
 .full:hover { background: #ebe8e3; }
+.homebtn { display: block; flex: none; border-radius: 6px; }
+.back {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 18px;
+    background: var(--ink); color: #fff; font-family: var(--ui); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.back:hover { background: #333; }
+.back[hidden] { display: none; }
+.back .short { display: none; }
 .full .short { display: none; }
 
 .body {
@@ -118,6 +126,52 @@ a { color: inherit; }
     max-width: max(560px, calc((100cqh - 150px) * 16 / 9 + 48px));
 }
 .watch.has-list { max-width: max(900px, calc((100cqh - 150px) * 16 / 9 + 48px + 362px)); }
+.home[hidden], .watch[hidden], .player[hidden], .pics[hidden] { display: none; }
+
+/* ---------- gallery home ---------- */
+.home { max-width: 1440px; margin: 0 auto; padding: 22px 24px 44px; }
+.intro { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.intro img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block; }
+.intro .nm { font-size: 21px; font-weight: 700; letter-spacing: -.3px; }
+.intro .sub { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
+.gsec + .gsec { margin-top: 38px; }
+.gsec h2 { display: flex; align-items: baseline; gap: 9px; margin: 0 0 14px; font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.gsec h2 .n { font-size: 13px; font-weight: 600; color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 28px 18px; }
+.gcard { display: flex; flex-direction: column; gap: 10px; min-width: 0; text-align: left; font-family: var(--ui); cursor: pointer; }
+.gcard .thumb { border-radius: 12px; }
+.gcard .t { display: block; font-size: 16px; font-weight: 700; line-height: 1.3; }
+.gcard .m { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.gcard:hover .thumb img { transform: scale(1.04); }
+.gcard:hover .pl { opacity: 1; }
+.gcard .pl { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+.gcard .pl svg { width: 22px; height: 22px; }
+.thumb .pl.pics-ic svg { margin-left: 0; }
+
+/* ---------- picture projects ---------- */
+.pics { columns: 2 320px; column-gap: 14px; margin-top: 22px; }
+.pics button { display: block; width: 100%; margin: 0 0 14px; break-inside: avoid; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #e2dfda; }
+.pics img { display: block; width: 100%; height: auto; transition: transform .25s; }
+.pics button:hover img { transform: scale(1.02); }
+
+/* ---------- full screen picture viewer ---------- */
+.lb {
+    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center;
+    background: rgba(8,8,8,.95); user-select: none; -webkit-user-select: none; touch-action: pan-y; font-family: var(--ui);
+}
+.lb[hidden] { display: none; }
+.lb img { max-width: calc(100vw - 140px); max-height: calc(100dvh - 96px); object-fit: contain; display: block; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lbb {
+    position: absolute; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,.13); color: #fff; font-size: 28px; line-height: 1;
+}
+.lbb:hover { background: rgba(255,255,255,.26); }
+.lbb[hidden] { display: none; }
+#lbx { top: 14px; right: 14px; width: 44px; height: 44px; font-size: 18px; }
+#lbp { left: 18px; top: 50%; margin-top: -25px; }
+#lbn { right: 18px; top: 50%; margin-top: -25px; }
+.lbc { position: absolute; left: 70px; right: 70px; bottom: 16px; text-align: center; color: #fff; font-size: 13.5px; opacity: .85; }
+
 /* ---------- player ---------- */
 .player {
     position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
@@ -336,6 +390,20 @@ a { color: inherit; }
     .next img { display: none; }
     .next .nt { font-size: 17px; }
     .tray a { display: none; }
+    .home { padding: 16px 14px 32px; }
+    .intro { margin-bottom: 20px; }
+    .intro img { width: 46px; height: 46px; }
+    .intro .nm { font-size: 18px; }
+    .gsec + .gsec { margin-top: 30px; }
+    .gsec h2 { font-size: 18px; }
+    .grid { gap: 22px; }
+    .pics { columns: 1; padding: 0 14px; margin-top: 18px; }
+    .back { padding: 6px 12px; font-size: 12.5px; }
+    .back .long { display: none; }
+    .back .short { display: inline; }
+    .lb img { max-width: 100vw; max-height: calc(100dvh - 130px); box-shadow: none; }
+    #lbp, #lbn { top: auto; bottom: 10px; margin: 0; }
+    .lbc { bottom: 26px; }
 }
 @media (max-width: 380px) {
     .head .logo { height: 26px; }
@@ -362,12 +430,14 @@ a { color: inherit; }
     </div>
     <div class="app">
         <div class="head">
-            <img class="logo" src="/creative/img/aritube-logo.png" alt="AriTube" width="450" height="157">
+            <button class="homebtn" id="homebtn" type="button" aria-label="All projects"><img class="logo" src="/creative/img/aritube-logo.png" alt="AriTube" width="450" height="157"></button>
+            <button class="back" id="back" type="button" hidden><span aria-hidden="true">←</span><span class="long">All projects</span><span class="short">All</span></button>
             <span class="sp"></span>
             <a class="full" href="/"><span class="long">Go to my full portfolio</span><span class="short">Full portfolio</span> <span aria-hidden="true">→</span></a>
         </div>
         <div class="body" id="scroller">
-            <div class="watch has-list" id="watch">
+            <div class="home" id="home"></div>
+            <div class="watch has-list" id="watch" hidden>
                 <div class="main">
                     <div class="player" id="player">
                         <video id="video" playsinline webkit-playsinline preload="metadata"></video>
@@ -404,7 +474,7 @@ a { color: inherit; }
                             <img src="/creative/img/avatar.jpg" alt="" width="40" height="40">
                             <div class="who">
                                 <div class="nm">Arian Farhadi</div>
-                                <div class="sub">Ads and films</div>
+                                <div class="sub">Ads, films and stills</div>
                             </div>
                             <span class="pill" id="vtag"></span>
                         </div>
@@ -416,6 +486,7 @@ a { color: inherit; }
                             <button class="more" id="more" type="button">Show more</button>
                         </div>
                     </div>
+                    <div class="pics" id="pics" hidden></div>
                 </div>
                 <aside class="list" id="list">
                     <h2>Projects</h2>
@@ -425,6 +496,14 @@ a { color: inherit; }
         </div>
     </div>
 </section>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Picture viewer">
+    <img id="lbimg" alt="">
+    <button class="lbb" id="lbx" type="button" aria-label="Close">✕</button>
+    <button class="lbb" id="lbp" type="button" aria-label="Previous">‹</button>
+    <button class="lbb" id="lbn" type="button" aria-label="Next">›</button>
+    <div class="lbc" id="lbc"></div>
+</div>
 
 <div id="menu" hidden>
     <div class="mh"><img src="/creative/img/avatar.jpg" alt="">Arian Farhadi</div>
@@ -487,7 +566,7 @@ a { color: inherit; }
         win.classList.remove('opening'); void win.offsetWidth; win.classList.add('opening');
         state = 'open';
         $('task').hidden = false; $('task').classList.remove('min');
-        if (current) fitDesc();
+        if (current && view === 'project') fitDesc();
     }
     function minWin() {
         win.hidden = true; state = 'min';
@@ -525,9 +604,26 @@ a { color: inherit; }
     });
 
     /* ---------- catalogue ---------- */
-    var current = null;
+    var current = null, view = 'home';
+    function kind(ad) { return ad.type || (ad.images ? 'images' : 'video'); }
+    function imgSrc(i) { return typeof i === 'string' ? i : i.src; }
+    function coverOf(ad) { return ad.cover || ad.poster || (ad.images && ad.images.length ? imgSrc(ad.images[0]) : ''); }
+    function badge(ad) {
+        if (kind(ad) === 'images') { var n = (ad.images || []).length; return n + (n === 1 ? ' photo' : ' photos'); }
+        return ad.duration || '';
+    }
+    var PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>';
+    var PICS_SVG = '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 17l5-6 4 4.5 2.5-3L19 17z"/><circle cx="15.5" cy="8.5" r="1.6"/></svg>';
+    function thumb(ad, on) {
+        var pics = kind(ad) === 'images';
+        return '<span class="thumb"><img src="' + esc(coverOf(ad)) + '" alt="" loading="lazy" decoding="async">' +
+            '<span class="pl' + (pics ? ' pics-ic' : '') + '">' + (pics ? PICS_SVG : PLAY_SVG) + '</span>' +
+            (on ? '<span class="nowb"><i></i>' + (pics ? 'Viewing' : 'Now playing') + '</span>' : '') +
+            '<span class="dur">' + esc(badge(ad)) + '</span></span>';
+    }
+
     // Projects grouped into their sections: AF_SECTIONS sets the order, any
-    // section it leaves out follows in the order its first ad appears.
+    // section it leaves out follows in the order its first project appears.
     function sections() {
         var order = (window.AF_SECTIONS || []).slice(), groups = {};
         ADS.forEach(function (ad) {
@@ -537,31 +633,54 @@ a { color: inherit; }
         });
         return order.filter(function (k) { return groups[k]; }).map(function (k) { return { name: k, ads: groups[k] }; });
     }
+    function byId(id) { return ADS.filter(function (a) { return a.id === id; })[0]; }
+
+    // Home: every project, big, under its section.
+    function renderHome() {
+        var vids = ADS.filter(function (a) { return kind(a) === 'video'; }).length, pics = ADS.length - vids;
+        var parts = [];
+        if (vids) parts.push(vids + (vids === 1 ? ' video' : ' videos'));
+        if (pics) parts.push(pics + (pics === 1 ? ' picture project' : ' picture projects'));
+        $('home').innerHTML =
+            '<div class="intro"><img src="/creative/img/avatar.jpg" alt=""><div><div class="nm">Arian Farhadi</div>' +
+            '<div class="sub">' + esc(parts.join(' · ')) + '</div></div></div>' +
+            sections().map(function (sec) {
+                return '<section class="gsec"><h2>' + esc(sec.name) + '<span class="n">' + sec.ads.length + '</span></h2><div class="grid">' +
+                    sec.ads.map(function (ad) {
+                        return '<button class="gcard" type="button" data-id="' + esc(ad.id) + '" aria-label="' + (kind(ad) === 'images' ? 'View ' : 'Play ') + esc(ad.title) + '">' +
+                            thumb(ad, false) +
+                            '<span class="txt"><span class="t">' + esc(ad.title) + '</span><span class="m">' + esc(ad.meta || '') + '</span></span></button>';
+                    }).join('') + '</div></section>';
+            }).join('');
+    }
+    $('home').onclick = function (e) {
+        var b = e.target.closest('.gcard');
+        var ad = b && byId(b.getAttribute('data-id'));
+        if (ad) openProject(ad, { play: true, push: true });
+    };
+
+    // Beside (or under) a project: the rest, by section.
     function renderList() {
         $('items').innerHTML = sections().map(function (sec) {
             return '<section class="sec"><h3>' + esc(sec.name) + '<span class="n">' + sec.ads.length + '</span></h3><div class="shelf">' +
                 sec.ads.map(function (ad) {
                     var on = current && ad.id === current.id;
-                    return '<button class="card' + (on ? ' on' : '') + '" type="button" data-id="' + esc(ad.id) + '" aria-label="Play ' + esc(ad.title) + '">' +
-                        '<span class="thumb"><img src="' + esc(ad.poster) + '" alt="" loading="lazy">' +
-                        '<span class="pl"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>' +
-                        '<span class="nowb"><i></i>Now playing</span>' +
-                        '<span class="dur">' + esc(ad.duration || '') + '</span></span>' +
+                    return '<button class="card' + (on ? ' on' : '') + '" type="button" data-id="' + esc(ad.id) + '" aria-label="Open ' + esc(ad.title) + '">' +
+                        thumb(ad, on) +
                         '<span class="txt"><span class="t">' + esc(ad.title) + '</span><span class="m">' + esc(ad.meta || '') + '</span></span></button>';
                 }).join('') + '</div></section>';
         }).join('');
     }
     $('items').onclick = function (e) {
         var b = e.target.closest('.card');
-        if (!b) return;
-        var ad = ADS.filter(function (a) { return a.id === b.getAttribute('data-id'); })[0];
+        var ad = b && byId(b.getAttribute('data-id'));
         if (!ad) return;
-        if (ad === current) { if (video.paused) toggle(); }
-        else load(ad, true);
+        if (ad === current) { if (kind(ad) === 'video' && video.paused) toggle(); }
+        else openProject(ad, { play: true, push: true });
         $('scroller').scrollTo({ top: 0, behavior: 'smooth' });
     };
 
-    // Long write-ups fold to a few lines under the player on narrow screens.
+    // Long write-ups fold to a few lines on narrow screens.
     function fitDesc() {
         var d = $('desc'), t = d.querySelector('.dtext');
         d.classList.remove('open', 'clamp');
@@ -575,57 +694,133 @@ a { color: inherit; }
         this.textContent = open ? 'Show less' : 'Show more';
     };
 
-    // When one ends, the next project offers itself and starts on its own.
+    // When a video ends, the next video offers itself and starts on its own.
     var nextT = 0, nextAd = null;
     function hideNext() { clearInterval(nextT); $('next').hidden = true; nextAd = null; }
     function offerNext() {
         var flat = [];
         sections().forEach(function (sec) { flat = flat.concat(sec.ads); });
+        flat = flat.filter(function (a) { return kind(a) === 'video'; });
         nextAd = flat[flat.indexOf(current) + 1];
         if (!nextAd) return;
-        $('nimg').src = nextAd.poster || '';
+        $('nimg').src = coverOf(nextAd);
         $('ntitle').textContent = nextAd.title;
         var n = 6;
         var step = function () {
             n -= 1;
-            if (n <= 0) { var ad = nextAd; hideNext(); load(ad, true); return; }
+            if (n <= 0) { var ad = nextAd; hideNext(); openProject(ad, { play: true, push: true }); return; }
             $('ncnt').textContent = 'Playing in ' + n;
         };
         step();
         $('next').hidden = false;
         nextT = setInterval(step, 1000);
     }
-    $('ngo').onclick = function () { var ad = nextAd; hideNext(); if (ad) load(ad, true); };
+    $('ngo').onclick = function () { var ad = nextAd; hideNext(); if (ad) openProject(ad, { play: true, push: true }); };
     $('nno').onclick = hideNext;
 
-    function load(ad, play) {
-        current = ad;
-        video.src = ad.src;
-        video.poster = ad.poster || '';
-        $('tnow').textContent = '0:00';
-        $('tdur').textContent = ad.duration || '0:00';
-        $('fill').style.width = '0%'; $('knob').style.left = '0%'; $('buf').style.width = '0%';
-        $('vtitle').textContent = ad.title;
-        $('vtag').textContent = ad.tag || '';
-        $('vtag').hidden = !ad.tag;
-        $('vtag').textContent = ad.section || ad.tag || '';
-        $('vtag').hidden = !(ad.section || ad.tag);
-        $('vmeta').textContent = [ad.meta, ad.duration].filter(Boolean).join(' · ');
-        $('vdetails').innerHTML = (ad.details || []).map(function (d) {
-            return '<dt>' + esc(d.label) + '</dt><dd>' + esc(d.text) + '</dd>';
-        }).join('');
-        $('ttl').textContent = ad.title + ' · AriTube';
-        $('taskl').textContent = ad.title + ' · AriTube';
+    /* ---------- views ---------- */
+    function setUrl(id, push) {
         try {
             var u = new URL(location.href);
-            if (ad === ADS[0]) u.searchParams.delete('v'); else u.searchParams.set('v', ad.id);
-            history.replaceState(null, '', u.pathname + u.search);
+            if (id) u.searchParams.set('v', id); else u.searchParams.delete('v');
+            var next = u.pathname + u.search;
+            if (next === location.pathname + location.search) return;
+            if (push) history.pushState({ v: id || null }, '', next); else history.replaceState({ v: id || null }, '', next);
         } catch (err) { /* ignore */ }
-        hideNext();
-        renderList();
-        fitDesc();
-        if (play) video.play().catch(function () {});
     }
+    function stopVideo() {
+        hideNext();
+        if (!video.paused) video.pause();
+        exitFs();
+    }
+    function setTitle(t) { $('ttl').textContent = t; $('taskl').textContent = t; }
+
+    function goHome(push) {
+        stopVideo();
+        view = 'home';
+        $('home').hidden = false; $('watch').hidden = true; $('back').hidden = true;
+        setTitle('AriTube');
+        setUrl(null, push);
+        $('scroller').scrollTop = 0;
+    }
+
+    function openProject(ad, opts) {
+        opts = opts || {};
+        var vid = kind(ad) === 'video';
+        if (ad !== current || !vid) hideNext();
+        view = 'project';
+        $('home').hidden = true; $('watch').hidden = false; $('back').hidden = false;
+        if (ad !== current) {
+            current = ad;
+            if (vid) {
+                video.src = ad.src;
+                video.poster = ad.poster || '';
+                $('tnow').textContent = '0:00';
+                $('tdur').textContent = ad.duration || '0:00';
+                $('fill').style.width = '0%'; $('knob').style.left = '0%'; $('buf').style.width = '0%';
+            } else {
+                stopVideo();
+                video.removeAttribute('src'); video.load();
+                $('pics').innerHTML = (ad.images || []).map(function (im, i) {
+                    var w = im.w ? ' width="' + im.w + '" height="' + im.h + '"' : '';
+                    return '<button type="button" data-i="' + i + '" aria-label="View picture ' + (i + 1) + '">' +
+                        '<img src="' + esc(imgSrc(im)) + '" alt="' + esc(im.caption || '') + '"' + w + ' loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"></button>';
+                }).join('');
+            }
+            $('player').hidden = !vid;
+            $('pics').hidden = vid;
+            $('vtitle').textContent = ad.title;
+            var tag = ad.section || ad.tag || '';
+            $('vtag').textContent = tag; $('vtag').hidden = !tag;
+            $('vmeta').textContent = [ad.meta, vid ? ad.duration : badge(ad)].filter(Boolean).join(' · ');
+            $('vdetails').innerHTML = (ad.details || []).map(function (d) {
+                return '<dt>' + esc(d.label) + '</dt><dd>' + esc(d.text) + '</dd>';
+            }).join('');
+            renderList();
+        }
+        setTitle(ad.title + ' · AriTube');
+        setUrl(ad.id, opts.push);
+        $('scroller').scrollTop = 0;
+        fitDesc();
+        if (vid && opts.play) video.play().catch(function () {});
+    }
+
+    $('back').onclick = function () { goHome(true); };
+    $('homebtn').onclick = function () { if (view !== 'home') goHome(true); };
+    window.addEventListener('popstate', function () {
+        var ad = byId(new URLSearchParams(location.search).get('v'));
+        closeLb();
+        if (ad) openProject(ad, { play: false, push: false }); else goHome(false);
+    });
+
+    /* ---------- picture viewer ---------- */
+    var lbI = 0;
+    function lbShow(i) {
+        var ims = (current && current.images) || [];
+        if (!ims.length) return;
+        lbI = (i + ims.length) % ims.length;
+        var im = ims[lbI];
+        $('lbimg').src = imgSrc(im);
+        $('lbimg').alt = im.caption || '';
+        $('lbc').textContent = (im.caption ? im.caption + '  ·  ' : '') + (lbI + 1) + ' / ' + ims.length;
+        $('lbp').hidden = $('lbn').hidden = ims.length < 2;
+        // Warm the neighbours so stepping through feels instant.
+        [lbI + 1, lbI - 1].forEach(function (j) { var n = ims[(j + ims.length) % ims.length]; if (n) (new Image()).src = imgSrc(n); });
+    }
+    function openLb(i) { $('lb').hidden = false; lbShow(i); }
+    function closeLb() { $('lb').hidden = true; }
+    $('pics').onclick = function (e) { var b = e.target.closest('button'); if (b) openLb(+b.getAttribute('data-i')); };
+    $('lbx').onclick = closeLb;
+    $('lbp').onclick = function (e) { e.stopPropagation(); lbShow(lbI - 1); };
+    $('lbn').onclick = function (e) { e.stopPropagation(); lbShow(lbI + 1); };
+    $('lb').addEventListener('click', function (e) { if (e.target === this) closeLb(); });
+    var sx = null, sy = 0;
+    $('lb').addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    $('lb').addEventListener('pointerup', function (e) {
+        if (sx === null) return;
+        var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) lbShow(lbI + (dx < 0 ? 1 : -1));
+    });
 
     /* ---------- player ---------- */
     function paint() {
@@ -738,6 +933,13 @@ a { color: inherit; }
     // Keyboard, as on any video site.
     document.addEventListener('keydown', function (e) {
         if (state !== 'open' || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (!$('lb').hidden) {
+            if (e.key === 'Escape') closeLb();
+            else if (e.key === 'ArrowRight') lbShow(lbI + 1);
+            else if (e.key === 'ArrowLeft') lbShow(lbI - 1);
+            return;
+        }
+        if (view !== 'project' || !current || kind(current) !== 'video') return;
         if (e.target.closest && e.target.closest('a, input, textarea')) return;
         var k = e.key;
         if (k === ' ' || k === 'k') { e.preventDefault(); toggle(); poke(); }
@@ -750,8 +952,9 @@ a { color: inherit; }
     /* ---------- go ---------- */
     syncButtons();
     if (ADS.length) {
-        var want = new URLSearchParams(location.search).get('v');
-        load(ADS.filter(function (a) { return a.id === want; })[0] || ADS[0], false);
+        renderHome();
+        var want = byId(new URLSearchParams(location.search).get('v'));
+        if (want) openProject(want, { play: false, push: false }); else goHome(false);
     }
     // The desktop settles first, then AriTube opens by itself.
     setTimeout(openWin, 750);
