@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, MotionStyle } from 'framer-motion';
 import UIEventBus from '../EventBus';
 import InfoOverlay from './InfoOverlay';
 
@@ -59,7 +59,7 @@ const InterfaceUI: React.FC<InterfaceUIProps> = ({}) => {
             initial="hide"
             variants={vars}
             animate={visible ? 'visible' : 'hide'}
-            style={styles.wrapper}
+            style={styles.wrapper as MotionStyle}
             className="interface-wrapper"
             id="prevent-click"
         >

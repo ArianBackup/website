@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 // import eventBus from '../EventBus';
-import { motion } from 'framer-motion';
+import { motion, MotionStyle } from 'framer-motion';
 import UIEventBus from '../EventBus';
 
 const HELP_TEXT = 'Click anywhere to begin';
@@ -51,7 +51,7 @@ const HelpPrompt: React.FC<HelpPromptProps> = () => {
         <motion.div
             variants={vars}
             animate={visible ? 'visible' : 'hide'}
-            style={styles.container}
+            style={styles.container as MotionStyle}
         >
             <p>{helpText}</p>
             <div style={styles.blinkingContainer}>
