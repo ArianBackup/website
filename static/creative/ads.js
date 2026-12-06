@@ -5,13 +5,19 @@
  * To add an ad: drop the video (720p or 1080p H.264 mp4, +faststart) and a
  * poster frame in static/os/media/, then add an entry here. The main
  * portfolio's AriTube gets the same ad separately (static/os/index.html).
+ *
+ * Each ad sits in a `section`; the page groups the projects under those
+ * headings. AF_SECTIONS sets their order (a section missing from it follows
+ * in the order its first ad appears here).
  */
+window.AF_SECTIONS = ['Spec ads'];
+
 window.AF_ADS = [
     {
         id: 'concept-ad',
         title: 'Concept ad',
         meta: 'Spec spot for a YC backed company, name withheld',
-        tag: 'Film',
+        section: 'Spec ads',
         duration: '2:12',
         src: '/os/media/concept-ad.mp4',
         poster: '/os/media/concept-ad.jpg',
