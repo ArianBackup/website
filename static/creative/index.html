@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#245edb">
+<title>Arian Farhadi · Ads</title>
+<meta name="description" content="Ads and commercials by Arian Farhadi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arian Farhadi · Ads">
+<meta property="og:description" content="Ads and commercials by Arian Farhadi.">
+<meta property="og:image" content="https://arianfarhadi.com/os/media/concept-ad.jpg">
+<meta property="og:url" content="https://arianfarhadi.com/creative">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arian Farhadi · Ads">
+<meta name="twitter:description" content="Ads and commercials by Arian Farhadi.">
+<meta name="twitter:image" content="https://arianfarhadi.com/os/media/concept-ad.jpg">
+<link rel="icon" type="image/png" href="/creative/img/aritube-16.png">
+<link rel="preload" as="image" href="/creative/img/wallpaper.jpg">
+<style>
+:root {
+    --bar: 30px;
+    --red: #e02f2f;
+    --ink: #0f0f0f;
+    --muted: #606060;
+    --paper: #f4f3f1;
+    --line: #e4e1dc;
+    --xp: Tahoma, 'Trebuchet MS', Verdana, Geneva, sans-serif;
+    --ui: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+    position: fixed; inset: 0; overflow: hidden;
+    font-family: var(--xp); font-size: 11px; color: #000;
+    background: #4a7ab5 url(/creative/img/wallpaper.jpg) center / cover no-repeat;
+    user-select: none; -webkit-user-select: none; cursor: default;
+    -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+a { color: inherit; }
+
+/* ---------- desktop ---------- */
+#desk { position: absolute; inset: 0 0 var(--bar) 0; padding: 10px 6px; }
+.icon {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    width: 78px; padding: 4px 2px 3px; border-radius: 2px; cursor: default;
+}
+.icon img { width: 42px; height: 42px; filter: drop-shadow(1px 1px 2px rgba(0,0,0,.45)); }
+.icon span { padding: 1px 4px; color: #fff; font-size: 11px; text-shadow: 1px 1px 2px #000, 0 0 3px rgba(0,0,0,.6); }
+.icon:hover { background: rgba(49,106,197,.28); }
+.icon.sel span { background: #316ac5; text-shadow: none; }
+
+/* ---------- XP window ---------- */
+.win {
+    position: absolute; z-index: 10;
+    left: 50%; top: calc((100% - var(--bar)) / 2);
+    width: min(1280px, calc(100vw - 48px));
+    height: min(900px, calc(100% - var(--bar) - 28px));
+    translate: -50% -50%;
+    display: flex; flex-direction: column;
+    background: #ece9d8; border: 3px solid #0831d9; border-top: 0;
+    border-radius: 8px 8px 2px 2px; box-shadow: 3px 3px 16px rgba(0,0,0,.45);
+    overflow: hidden;
+}
+.win[hidden] { display: none; }
+.win.opening { animation: win-open .26s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes win-open { from { opacity: 0; scale: .55; } to { opacity: 1; scale: 1; } }
+.win.max { left: 0; top: 0; width: 100%; height: calc(100% - var(--bar)); translate: none; border-radius: 0; border-width: 0 0 0 0; box-shadow: none; }
+.tbar {
+    flex: none; height: 27px; display: flex; align-items: center; gap: 4px; padding: 0 3px 0 6px;
+    background: linear-gradient(to bottom,#0058ee 0%,#4a90f7 9%,#0f5be0 42%,#0b52d4 90%,#2a6fd8 100%);
+    border-radius: 6px 6px 0 0; color: #fff; font-weight: bold; font-size: 12px; text-shadow: 1px 1px 2px rgba(0,0,0,.6);
+}
+.win.max .tbar { border-radius: 0; }
+.tbar img { flex: none; width: 16px; height: 16px; margin-right: 3px; }
+.tbar .ttl { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tbtn {
+    flex: none; width: 21px; height: 19px; border: 1px solid #fff; border-radius: 3px;
+    background: linear-gradient(to bottom,#5b93f5,#1c4fb5); display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 11px; line-height: 1;
+}
+.tbtn:hover { filter: brightness(1.22); }
+.tbtn.x { background: linear-gradient(to bottom,#f08a6a,#c4351a); }
+.tbtn .mn { width: 9px; height: 3px; background: #fff; margin-top: 7px; }
+.tbtn .mx { width: 9px; height: 8px; border: 1px solid #fff; border-top-width: 3px; }
+
+/* ---------- AriTube ---------- */
+.app {
+    flex: 1; min-height: 0; margin: 0 3px 3px; display: flex; flex-direction: column;
+    background: var(--paper); border: 1px solid #7f9db9; font-family: var(--ui); color: var(--ink);
+    user-select: text; -webkit-user-select: text; cursor: auto;
+}
+.win.max .app { margin: 0; border: 0; }
+.head {
+    flex: none; display: flex; align-items: center; gap: 16px; padding: 9px 18px;
+    border-bottom: 1px solid var(--line); background: var(--paper);
+}
+.head .logo { height: 40px; width: auto; display: block; }
+.head .sp { flex: 1; }
+.full {
+    display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 18px;
+    font-size: 13px; font-weight: 600; text-decoration: none; color: var(--ink);
+    border: 1px solid #d8d5cf; background: #fbfaf8; white-space: nowrap;
+}
+.full:hover { background: #ebe8e3; }
+.full .short { display: none; }
+
+.body {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch; container-type: size;
+}
+.watch {
+    display: grid; grid-template-columns: minmax(0,1fr); gap: 22px;
+    margin: 0 auto; padding: 20px 24px 36px;
+    /* Wide enough that the whole frame fits under the header, never so wide it spills past it. */
+    max-width: max(560px, calc((100cqh - 150px) * 16 / 9 + 48px));
+}
+.watch.has-list { max-width: max(900px, calc((100cqh - 150px) * 16 / 9 + 48px + 362px)); }
+@container (min-width: 980px) {
+    .watch.has-list { grid-template-columns: minmax(0,1fr) 340px; }
+}
+
+/* ---------- player ---------- */
+.player {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+    border-radius: 14px; overflow: hidden; user-select: none; -webkit-user-select: none;
+    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; object-fit: contain; }
+.player:fullscreen { border-radius: 0; aspect-ratio: auto; width: 100%; height: 100%; }
+.player:-webkit-full-screen { border-radius: 0; width: 100%; height: 100%; }
+.big {
+    position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px;
+    border-radius: 50%; background: rgba(15,15,15,.72); display: flex; align-items: center; justify-content: center;
+    transition: opacity .18s, transform .18s; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.big svg { width: 30px; height: 30px; margin-left: 5px; fill: #fff; }
+.big:hover { background: var(--red); transform: scale(1.06); }
+.player.playing .big { opacity: 0; pointer-events: none; }
+.spin {
+    position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px;
+    border: 4px solid rgba(255,255,255,.25); border-top-color: #fff; border-radius: 50%;
+    animation: spin .8s linear infinite; display: none; pointer-events: none;
+}
+.player.waiting.playing .spin { display: block; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.ctrl {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 6px;
+    background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.38) 55%, transparent);
+    color: #fff; transition: opacity .22s; font-family: var(--ui);
+}
+.player.idle.playing .ctrl { opacity: 0; pointer-events: none; }
+.player.idle.playing { cursor: none; }
+.track { height: 20px; display: flex; align-items: center; cursor: pointer; touch-action: none; }
+.rail { position: relative; width: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); transition: height .12s; }
+.track:hover .rail, .player.scrub .rail { height: 6px; }
+.rail > div { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.buf { background: rgba(255,255,255,.42); width: 0; }
+.fill { background: var(--red); width: 0; }
+.knob {
+    position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+    background: var(--red); translate: 0 -50%; scale: 0; transition: scale .12s; box-shadow: 0 1px 3px rgba(0,0,0,.5);
+}
+.track:hover .knob, .player.scrub .knob { scale: 1; }
+.row { display: flex; align-items: center; gap: 4px; height: 40px; }
+.cb { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.cb:hover { background: rgba(255,255,255,.14); }
+.cb svg { width: 22px; height: 22px; fill: #fff; }
+.time { padding: 0 8px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time .d { opacity: .7; }
+.row .sp { flex: 1; }
+
+/* ---------- info ---------- */
+.info h1 { margin: 14px 0 10px; font-size: 22px; line-height: 1.25; font-weight: 700; letter-spacing: -.3px; }
+.chan { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.chan img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; display: block; }
+.chan .who { flex: 1; min-width: 140px; }
+.chan .nm { font-size: 15px; font-weight: 700; }
+.chan .sub { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+.pill { padding: 6px 13px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; }
+.desc { margin-top: 14px; padding: 13px 15px 15px; border-radius: 12px; background: #e9e6e1; font-size: 14px; line-height: 1.5; }
+.desc .meta { font-weight: 700; margin-bottom: 8px; }
+.desc dl { display: grid; grid-template-columns: max-content 1fr; gap: 7px 18px; margin: 0; }
+.desc dt { font-weight: 700; }
+.desc dd { margin: 0; }
+
+/* ---------- list ---------- */
+.list h2 { margin: 0 0 12px; font-size: 16px; font-weight: 700; }
+.item { display: flex; gap: 10px; width: 100%; padding: 6px; margin: 0 -6px 4px; border-radius: 10px; text-align: left; font-family: var(--ui); }
+.item:hover { background: #ebe8e3; }
+.item.on { background: #e4e1dc; }
+.thumb { position: relative; flex: none; width: 168px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb .dur { position: absolute; right: 4px; bottom: 4px; padding: 1px 4px; border-radius: 4px; background: rgba(0,0,0,.8); color: #fff; font-size: 11.5px; font-weight: 600; }
+.item .t { display: block; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.item .m { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+.item .now { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .3px; }
+
+/* ---------- taskbar ---------- */
+#taskbar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: var(--bar); z-index: 800; display: flex; align-items: stretch;
+    background: linear-gradient(to bottom,#2a7de3 0%,#2f86ea 2%,#1c5fd0 8%,#1b4fbd 14%,#1c50c2 84%,#2a6ad8 92%,#1638a0 97%,#0d2470 100%);
+    box-shadow: inset 0 1px 0 #74b0f7;
+}
+.start {
+    position: relative; flex: none; display: flex; align-items: center; gap: 7px; padding: 0 24px 2px 9px; border-radius: 0 11px 11px 0;
+    background: linear-gradient(to bottom,#63b444 0%,#54a534 7%,#409123 46%,#337f19 54%,#2c7215 88%,#3d8d23 97%,#2a6d15 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset -1px 0 0 rgba(0,0,0,.28), 2px 0 5px rgba(0,0,0,.3);
+    color: #fff; font-size: 15px; font-style: italic; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,.5);
+}
+.start:hover { filter: brightness(1.09); }
+.start .orb {
+    width: 17px; height: 17px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 34% 26%,#fff 0%,#eaf6dd 45%,#a9d187 78%,#79ab55 100%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,.18); font-size: 11px; font-style: normal; color: #2f7317; text-shadow: 0 1px 0 rgba(255,255,255,.65);
+}
+.tasks { flex: 1; min-width: 0; display: flex; align-items: center; padding: 0 5px; }
+.task {
+    flex: 0 1 170px; min-width: 0; height: 22px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 3px;
+    color: #fff; font-size: 11px; text-shadow: 1px 1px 1px rgba(0,0,0,.35);
+    background: linear-gradient(to bottom,#1e4fb5,#1a46a8); box-shadow: inset 1px 1px 2px rgba(0,0,0,.45);
+}
+.task.min { background: linear-gradient(to bottom,#3c8cf5,#2a74e8); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 0 0 1px rgba(0,0,0,.25); }
+.task img { width: 16px; height: 16px; flex: none; }
+.task span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.task[hidden] { display: none; }
+.tray {
+    flex: none; display: flex; align-items: center; gap: 9px; padding: 0 10px 0 11px; color: #fff; font-size: 11px;
+    background: linear-gradient(to bottom,#19a7e4 0%,#1596da 6%,#1183c8 45%,#0d78ba 55%,#1189ce 92%,#1598d9 97%,#0a5f96 100%);
+    box-shadow: inset 1px 0 0 rgba(0,0,0,.32), inset 2px 0 0 rgba(255,255,255,.16);
+}
+.tray a { text-decoration: none; text-shadow: 1px 1px 1px rgba(0,0,0,.45); }
+.tray a:hover { text-decoration: underline; }
+.tray .clk { text-shadow: 1px 1px 1px rgba(0,0,0,.45); }
+
+/* ---------- start menu ---------- */
+#menu {
+    position: absolute; left: 0; bottom: var(--bar); z-index: 900; width: 280px; overflow: hidden;
+    border-radius: 7px 7px 0 0; border: 1px solid #0831d9; box-shadow: 3px 3px 12px rgba(0,0,0,.5); background: #fff;
+}
+#menu[hidden] { display: none; }
+.mh {
+    display: flex; align-items: center; gap: 9px; padding: 8px 9px;
+    background: linear-gradient(to bottom,#1868ce,#0e60cb 10%,#1257c4 80%,#0f4eb4); color: #fff; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 2px rgba(0,0,0,.5);
+}
+.mh img { width: 40px; height: 40px; border-radius: 4px; border: 2px solid rgba(255,255,255,.85); object-fit: cover; }
+.mi { display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px 10px; font-size: 12px; text-align: left; text-decoration: none; color: #000; }
+.mi:hover { background: #316ac5; color: #fff; }
+.mi img { width: 32px; height: 32px; }
+.mi .ar { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.mf { height: 10px; background: linear-gradient(to bottom,#4282d6,#3a77d0); }
+
+/* ---------- phones ---------- */
+@media (max-width: 760px), (max-height: 520px) {
+    .win { left: 0; top: 0; width: 100%; height: calc(100% - var(--bar)); translate: none; border-radius: 0; border-width: 0; box-shadow: none; }
+    .tbar { border-radius: 0; }
+    .tbtn.m { display: none; }
+    .app { margin: 0; border: 0; }
+    .head { padding: 7px 12px; gap: 10px; }
+    .head .logo { height: 30px; }
+    .full { padding: 6px 11px; font-size: 12.5px; }
+    .full .long { display: none; }
+    .full .short { display: inline; }
+    .watch { padding: 0 0 28px; gap: 18px; max-width: none; }
+    .player { border-radius: 0; box-shadow: none; }
+    .info, .list { padding: 0 14px; }
+    .info h1 { font-size: 19px; margin-top: 12px; }
+    .desc { font-size: 13.5px; }
+    .desc dl { grid-template-columns: 1fr; gap: 2px; }
+    .desc dd { margin-bottom: 8px; }
+    .big { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+    .big svg { width: 26px; height: 26px; }
+    .ctrl { padding: 22px 6px 2px; }
+    .cb { width: 38px; height: 38px; }
+    .track { height: 24px; }
+    .knob { scale: 1; width: 12px; height: 12px; margin-left: -6px; }
+    .thumb { width: 150px; }
+    .tray a { display: none; }
+}
+@media (max-width: 380px) {
+    .head .logo { height: 26px; }
+    .start { padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="desk">
+    <button class="icon" id="icon" type="button" aria-label="Open AriTube">
+        <img src="/creative/img/aritube-48.png" alt="" width="42" height="42">
+        <span>AriTube</span>
+    </button>
+</div>
+
+<section class="win" id="win" hidden aria-label="AriTube">
+    <div class="tbar" id="tbar">
+        <img src="/creative/img/aritube-16.png" alt="" width="16" height="16">
+        <span class="ttl" id="ttl">AriTube</span>
+        <button class="tbtn" id="bmin" type="button" aria-label="Minimize"><span class="mn"></span></button>
+        <button class="tbtn m" id="bmax" type="button" aria-label="Maximize"><span class="mx"></span></button>
+        <button class="tbtn x" id="bclose" type="button" aria-label="Close">✕</button>
+    </div>
+    <div class="app">
+        <div class="head">
+            <img class="logo" src="/creative/img/aritube-logo.png" alt="AriTube" width="450" height="157">
+            <span class="sp"></span>
+            <a class="full" href="/"><span class="long">Go to my full portfolio</span><span class="short">Full portfolio</span> <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="body" id="scroller">
+            <div class="watch" id="watch">
+                <div class="main">
+                    <div class="player" id="player">
+                        <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+                        <div class="spin"></div>
+                        <button class="big" id="big" type="button" aria-label="Play">
+                            <svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>
+                        </button>
+                        <div class="ctrl" id="ctrl">
+                            <div class="track" id="track" role="slider" aria-label="Seek" tabindex="-1">
+                                <div class="rail"><div class="buf" id="buf"></div><div class="fill" id="fill"></div><span class="knob" id="knob"></span></div>
+                            </div>
+                            <div class="row">
+                                <button class="cb" id="bplay" type="button" aria-label="Play"></button>
+                                <span class="time"><span id="tnow">0:00</span> <span class="d">/ <span id="tdur">0:00</span></span></span>
+                                <span class="sp"></span>
+                                <button class="cb" id="bmute" type="button" aria-label="Mute"></button>
+                                <button class="cb" id="bfs" type="button" aria-label="Full screen"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info">
+                        <h1 id="vtitle"></h1>
+                        <div class="chan">
+                            <img src="/creative/img/avatar.jpg" alt="" width="40" height="40">
+                            <div class="who">
+                                <div class="nm">Arian Farhadi</div>
+                                <div class="sub">Ads and films</div>
+                            </div>
+                            <span class="pill" id="vtag"></span>
+                        </div>
+                        <div class="desc">
+                            <div class="meta" id="vmeta"></div>
+                            <dl id="vdetails"></dl>
+                        </div>
+                    </div>
+                </div>
+                <aside class="list" id="list" hidden>
+                    <h2>More ads</h2>
+                    <div id="items"></div>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="menu" hidden>
+    <div class="mh"><img src="/creative/img/avatar.jpg" alt="">Arian Farhadi</div>
+    <button class="mi" id="mtube" type="button"><img src="/creative/img/aritube-48.png" alt="">AriTube</button>
+    <a class="mi" href="/"><span class="ar">↗</span>Go to my full portfolio</a>
+    <div class="mf"></div>
+</div>
+
+<div id="taskbar">
+    <button class="start" id="start" type="button"><span class="orb">A</span>start</button>
+    <div class="tasks">
+        <button class="task" id="task" type="button" hidden><img src="/creative/img/aritube-16.png" alt=""><span id="taskl">AriTube</span></button>
+    </div>
+    <div class="tray">
+        <a href="/">Full portfolio</a>
+        <span class="clk" id="clock"></span>
+    </div>
+</div>
+
+<script src="/creative/ads.js"></script>
+<script>
+(function () {
+    'use strict';
+    var ADS = window.AF_ADS || [];
+    var $ = function (id) { return document.getElementById(id); };
+    var win = $('win'), player = $('player'), video = $('video');
+    var ICON = {
+        play: '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>',
+        pause: '<svg viewBox="0 0 24 24"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>',
+        vol: '<svg viewBox="0 0 24 24"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>',
+        muted: '<svg viewBox="0 0 24 24"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>',
+        fs: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        fsx: '<svg viewBox="0 0 24 24"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+
+    /* ---------- helpers ---------- */
+    function fmt(t) {
+        if (!isFinite(t) || t < 0) t = 0;
+        var m = Math.floor(t / 60), s = Math.floor(t % 60);
+        return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function esc(s) {
+        return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    }
+
+    /* ---------- clock ---------- */
+    function tick() {
+        var d = new Date(), h = d.getHours(), m = d.getMinutes();
+        $('clock').textContent = ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m + ' ' + (h < 12 ? 'AM' : 'PM');
+    }
+    tick(); setInterval(tick, 15000);
+
+    /* ---------- window ---------- */
+    var state = 'closed';
+    function openWin() {
+        menu(false);
+        $('icon').classList.remove('sel');
+        if (state === 'open') return;
+        win.hidden = false;
+        win.classList.remove('opening'); void win.offsetWidth; win.classList.add('opening');
+        state = 'open';
+        $('task').hidden = false; $('task').classList.remove('min');
+    }
+    function minWin() {
+        win.hidden = true; state = 'min';
+        $('task').classList.add('min');
+        if (!video.paused) video.pause();
+    }
+    function closeWin() {
+        win.hidden = true; state = 'closed';
+        $('task').hidden = true;
+        if (!video.paused) video.pause();
+        exitFs();
+    }
+    $('bmin').onclick = minWin;
+    $('bclose').onclick = closeWin;
+    $('bmax').onclick = function () { win.classList.toggle('max'); };
+    $('tbar').ondblclick = function (e) { if (!e.target.closest('.tbtn')) win.classList.toggle('max'); };
+    $('task').onclick = function () { state === 'open' ? minWin() : openWin(); };
+
+    // Desktop icon: double click with a mouse, a single tap on touch.
+    var lastPointer = 'mouse';
+    $('icon').addEventListener('pointerdown', function (e) { lastPointer = e.pointerType; });
+    $('icon').onclick = function (e) {
+        e.stopPropagation();
+        if (lastPointer !== 'mouse') openWin(); else this.classList.add('sel');
+    };
+    $('icon').ondblclick = openWin;
+    $('desk').onclick = function () { $('icon').classList.remove('sel'); menu(false); };
+
+    /* ---------- start menu ---------- */
+    function menu(on) { $('menu').hidden = !on; }
+    $('start').onclick = function (e) { e.stopPropagation(); menu($('menu').hidden); };
+    $('mtube').onclick = openWin;
+    document.addEventListener('pointerdown', function (e) {
+        if (!e.target.closest('#menu') && !e.target.closest('#start')) menu(false);
+    });
+
+    /* ---------- catalogue ---------- */
+    var current = null;
+    function renderList() {
+        var many = ADS.length > 1;
+        $('list').hidden = !many;
+        $('watch').classList.toggle('has-list', many);
+        if (!many) return;
+        $('items').innerHTML = ADS.map(function (ad) {
+            var on = current && ad.id === current.id;
+            return '<button class="item' + (on ? ' on' : '') + '" type="button" data-id="' + esc(ad.id) + '">' +
+                '<span class="thumb"><img src="' + esc(ad.poster) + '" alt="" loading="lazy"><span class="dur">' + esc(ad.duration || '') + '</span></span>' +
+                '<span><span class="t">' + esc(ad.title) + '</span><span class="m">' + esc(ad.meta || '') + '</span>' +
+                (on ? '<span class="now">Now playing</span>' : '') + '</span></button>';
+        }).join('');
+    }
+    $('items').onclick = function (e) {
+        var b = e.target.closest('.item');
+        if (!b) return;
+        var ad = ADS.filter(function (a) { return a.id === b.getAttribute('data-id'); })[0];
+        if (ad && ad !== current) { load(ad, true); $('scroller').scrollTo({ top: 0, behavior: 'smooth' }); }
+    };
+
+    function load(ad, play) {
+        current = ad;
+        video.src = ad.src;
+        video.poster = ad.poster || '';
+        $('tnow').textContent = '0:00';
+        $('tdur').textContent = ad.duration || '0:00';
+        $('fill').style.width = '0%'; $('knob').style.left = '0%'; $('buf').style.width = '0%';
+        $('vtitle').textContent = ad.title;
+        $('vtag').textContent = ad.tag || '';
+        $('vtag').hidden = !ad.tag;
+        $('vmeta').textContent = [ad.meta, ad.duration].filter(Boolean).join(' · ');
+        $('vdetails').innerHTML = (ad.details || []).map(function (d) {
+            return '<dt>' + esc(d.label) + '</dt><dd>' + esc(d.text) + '</dd>';
+        }).join('');
+        $('ttl').textContent = ad.title + ' · AriTube';
+        $('taskl').textContent = ad.title + ' · AriTube';
+        try {
+            var u = new URL(location.href);
+            if (ad === ADS[0]) u.searchParams.delete('v'); else u.searchParams.set('v', ad.id);
+            history.replaceState(null, '', u.pathname + u.search);
+        } catch (err) { /* ignore */ }
+        renderList();
+        if (play) video.play().catch(function () {});
+    }
+
+    /* ---------- player ---------- */
+    function paint() {
+        var d = video.duration, t = scrubbing ? scrubT : video.currentTime;
+        var p = d ? Math.min(100, (t / d) * 100) : 0;
+        $('fill').style.width = p + '%';
+        $('knob').style.left = p + '%';
+        $('tnow').textContent = fmt(t);
+        if (d) $('tdur').textContent = fmt(d);
+        if (d && video.buffered.length) $('buf').style.width = Math.min(100, (video.buffered.end(video.buffered.length - 1) / d) * 100) + '%';
+    }
+    function syncButtons() {
+        var playing = !video.paused && !video.ended;
+        player.classList.toggle('playing', playing);
+        $('bplay').innerHTML = playing ? ICON.pause : ICON.play;
+        $('bplay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+        $('bmute').innerHTML = video.muted ? ICON.muted : ICON.vol;
+        $('bmute').setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+        var fs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        $('bfs').innerHTML = fs ? ICON.fsx : ICON.fs;
+        $('bfs').setAttribute('aria-label', fs ? 'Exit full screen' : 'Full screen');
+    }
+    function toggle() {
+        if (video.paused || video.ended) video.play().catch(function () {}); else video.pause();
+    }
+    var raf = 0;
+    function loop() { paint(); raf = video.paused ? 0 : requestAnimationFrame(loop); }
+    video.addEventListener('play', function () { syncButtons(); poke(); if (!raf) raf = requestAnimationFrame(loop); });
+    video.addEventListener('pause', function () { syncButtons(); showCtrl(); paint(); });
+    video.addEventListener('ended', function () { syncButtons(); showCtrl(); });
+    video.addEventListener('volumechange', syncButtons);
+    ['loadedmetadata', 'durationchange', 'progress', 'timeupdate', 'seeked'].forEach(function (ev) { video.addEventListener(ev, paint); });
+    video.addEventListener('waiting', function () { player.classList.add('waiting'); });
+    ['playing', 'canplay', 'seeked'].forEach(function (ev) { video.addEventListener(ev, function () { player.classList.remove('waiting'); }); });
+
+    // Controls fade while playing and the pointer is still; any movement brings them back.
+    var idleT = 0;
+    function showCtrl() { player.classList.remove('idle'); clearTimeout(idleT); }
+    function poke() {
+        showCtrl();
+        idleT = setTimeout(function () { if (!video.paused && !scrubbing) player.classList.add('idle'); }, 2600);
+    }
+    player.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') poke(); });
+    player.addEventListener('mouseleave', function () { if (!video.paused) player.classList.add('idle'); });
+
+    // Tapping the picture: with a mouse it plays/pauses; on touch, a first tap
+    // while the controls are hidden only brings them back.
+    var downType = 'mouse';
+    player.addEventListener('pointerdown', function (e) { downType = e.pointerType; });
+    video.addEventListener('click', function () {
+        if (downType !== 'mouse' && player.classList.contains('idle')) { poke(); return; }
+        toggle(); poke();
+    });
+    video.addEventListener('dblclick', function () { if (downType === 'mouse') fsToggle(); });
+    $('big').onclick = function () { toggle(); poke(); };
+    $('bplay').onclick = function () { toggle(); poke(); };
+    $('bmute').onclick = function () { video.muted = !video.muted; poke(); };
+
+    // Seek: click or drag anywhere along the bar.
+    var scrubbing = false, scrubT = 0, wasPlaying = false;
+    function tAt(x) {
+        var r = $('track').getBoundingClientRect();
+        var f = Math.max(0, Math.min(1, (x - r.left) / r.width));
+        return f * (video.duration || 0);
+    }
+    $('track').addEventListener('pointerdown', function (e) {
+        if (!video.duration) { if (video.readyState === 0) video.load(); return; }
+        e.preventDefault();
+        scrubbing = true; player.classList.add('scrub'); showCtrl();
+        wasPlaying = !video.paused; if (wasPlaying) video.pause();
+        try { this.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        scrubT = tAt(e.clientX); video.currentTime = scrubT; paint();
+    });
+    $('track').addEventListener('pointermove', function (e) {
+        if (!scrubbing) return;
+        scrubT = tAt(e.clientX);
+        if (video.fastSeek) video.fastSeek(scrubT); else video.currentTime = scrubT;
+        paint();
+    });
+    function endScrub(e) {
+        if (!scrubbing) return;
+        scrubT = tAt(e.clientX); video.currentTime = scrubT;
+        scrubbing = false; player.classList.remove('scrub');
+        if (wasPlaying) video.play().catch(function () {});
+        paint(); poke();
+    }
+    $('track').addEventListener('pointerup', endScrub);
+    $('track').addEventListener('pointercancel', endScrub);
+
+    // Full screen: the whole player where the browser allows it (keeps these
+    // controls); iPhone Safari only fullscreens the video itself.
+    function exitFs() {
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
+    }
+    function fsToggle() {
+        if (document.fullscreenElement || document.webkitFullscreenElement) { exitFs(); return; }
+        if (player.requestFullscreen) {
+            player.requestFullscreen().then(function () {
+                try { screen.orientation.lock('landscape').catch(function () {}); } catch (err) { /* ignore */ }
+            }).catch(function () {});
+        } else if (player.webkitRequestFullscreen) player.webkitRequestFullscreen();
+        else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    }
+    $('bfs').onclick = function () { fsToggle(); poke(); };
+    document.addEventListener('fullscreenchange', syncButtons);
+    document.addEventListener('webkitfullscreenchange', syncButtons);
+
+    // Keyboard, as on any video site.
+    document.addEventListener('keydown', function (e) {
+        if (state !== 'open' || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.target.closest && e.target.closest('a, input, textarea')) return;
+        var k = e.key;
+        if (k === ' ' || k === 'k') { e.preventDefault(); toggle(); poke(); }
+        else if (k === 'ArrowRight' || k === 'l') { video.currentTime = Math.min(video.duration || 0, video.currentTime + (k === 'l' ? 10 : 5)); poke(); }
+        else if (k === 'ArrowLeft' || k === 'j') { video.currentTime = Math.max(0, video.currentTime - (k === 'j' ? 10 : 5)); poke(); }
+        else if (k === 'm') { video.muted = !video.muted; poke(); }
+        else if (k === 'f') fsToggle();
+    });
+
+    /* ---------- go ---------- */
+    syncButtons();
+    if (ADS.length) {
+        var want = new URLSearchParams(location.search).get('v');
+        load(ADS.filter(function (a) { return a.id === want; })[0] || ADS[0], false);
+    }
+    // The desktop settles first, then AriTube opens by itself.
+    setTimeout(openWin, 750);
+})();
+</script>
+</body>
+</html>
