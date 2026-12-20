@@ -1,23 +1,56 @@
 /*
- * The ads shown on /creative, in order. The first one plays when the page
- * opens (unless the link asks for another with ?v=<id>).
+ * The projects shown on /creative (and inside the main portfolio's AriTube,
+ * under Creative), grouped into sections.
  *
- * To add an ad: drop the video (720p or 1080p H.264 mp4, +faststart) and a
- * poster frame in static/os/media/, then add an entry here. The main
- * portfolio's AriTube gets the same ad separately (static/os/index.html).
+ * A project is either one film (src, with an optional poster, duration and
+ * versions) or a set of stills and clips (items). Items are images unless
+ * marked type: 'video'; w and h keep the layout steady while they load.
+ * Media lives in static/creative/media/<project>/ (the concept ad in
+ * static/os/media/).
  *
- * Each ad sits in a `section`; the page groups the projects under those
- * headings. AF_SECTIONS sets their order (a section missing from it follows
- * in the order its first ad appears here).
+ * AF_SECTIONS sets the order of the sections; a section missing from it
+ * follows in the order its first project appears here.
  */
-window.AF_SECTIONS = ['Spec ads'];
+window.AF_SECTIONS = ['Films', 'Campaigns', '3D renders', 'Social'];
 
 window.AF_ADS = [
+    {
+        id: 'otto-farm-ad',
+        title: 'Otto farm ad',
+        meta: 'Commercial for Otto',
+        section: 'Films',
+        duration: '0:47',
+        src: '/creative/media/otto-farm-ad/main.mp4',
+        poster: '/creative/media/otto-farm-ad/cover.webp',
+        versionsLabel: 'Music',
+        versions: [
+            {
+                        "label": "Main",
+                        "src": "/creative/media/otto-farm-ad/main.mp4"
+            },
+            {
+                        "label": "Music 2",
+                        "src": "/creative/media/otto-farm-ad/song-2.mp4"
+            },
+            {
+                        "label": "Music 3",
+                        "src": "/creative/media/otto-farm-ad/song-3.mp4"
+            },
+            {
+                        "label": "Music 4",
+                        "src": "/creative/media/otto-farm-ad/song-4.mp4"
+            },
+            {
+                        "label": "Music 5",
+                        "src": "/creative/media/otto-farm-ad/song-5.mp4"
+            }
+        ],
+    },
     {
         id: 'concept-ad',
         title: 'Concept ad',
         meta: 'Spec spot for a YC backed company, name withheld',
-        section: 'Spec ads',
+        section: 'Films',
         duration: '2:12',
         src: '/os/media/concept-ad.mp4',
         poster: '/os/media/concept-ad.jpg',
@@ -36,6 +69,194 @@ window.AF_ADS = [
                 label: 'Made with',
                 text: 'Blender · video and image models · Claude Code · GPT Astra · Premiere Pro · CapCut',
             },
+        ],
+    },
+    {
+        id: 'otto-pro-film',
+        title: 'Otto Pro product film',
+        meta: '3D product film for Otto Pro',
+        section: 'Films',
+        duration: '1:11',
+        src: '/creative/media/otto-pro-film/star.mp4',
+        poster: '/creative/media/otto-pro-film/cover.webp',
+    },
+    {
+        id: 'otto-posters',
+        title: 'Otto poster concepts',
+        meta: 'Poster concepts for Otto',
+        section: 'Campaigns',
+        cover: '/creative/media/otto-posters/cover.webp',
+        items: [
+            {"src": "/creative/media/otto-posters/otto-concept-01-no-strings-2160x2700.webp", "w": 1280, "h": 1600, "caption": "No strings"},
+            {"src": "/creative/media/otto-posters/otto-concept-02-night-shift-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Night shift"},
+            {"src": "/creative/media/otto-posters/otto-concept-04a-receipt-1-year-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Receipt 1 year"},
+            {"src": "/creative/media/otto-posters/otto-concept-04b-receipt-3-years-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Receipt 3 years"},
+            {"src": "/creative/media/otto-posters/otto-concept-04c-receipt-5-years-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Receipt 5 years"},
+            {"src": "/creative/media/otto-posters/otto-concept-05-full-team-one-box-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Full team one box"},
+            {"src": "/creative/media/otto-posters/otto-concept-06-let-the-cloud-go-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Let the cloud go"},
+            {"src": "/creative/media/otto-posters/otto-concept-07-zero-km-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Zero km"},
+            {"src": "/creative/media/otto-posters/otto-concept-08-nothing-to-shred-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Nothing to shred"},
+            {"src": "/creative/media/otto-posters/otto-concept-09-nothing-to-hide-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Nothing to hide"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-01-stop-renting-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Stop renting"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-02-head-office-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Head office"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-03-team-included-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Team included"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-04-seen-the-world-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Seen the world"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-05-employee-of-the-month-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Employee of the month"},
+            {"src": "/creative/media/otto-posters/otto-concept-r2-06-locally-grown-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Locally grown"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-01-remember-owning-things-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Remember owning things"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-02-loyal-to-one-owner-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Loyal to one owner"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-03-cloud-in-a-jar-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Cloud in a jar"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-04-every-cloud-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Every cloud"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-05-family-business-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Family business"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-06-made-itself-at-home-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Made itself at home"},
+            {"src": "/creative/media/otto-posters/otto-concept-r5-07-nobodys-watching-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Nobody's watching"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-01-data-centre-actual-size-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Data centre actual size"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-01b-data-centre-actual-size-white-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Data centre actual size white"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-02-no-strings-2160x2700.webp", "w": 1280, "h": 1600, "caption": "No strings"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-03-distance-travelled-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Distance travelled"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-04-let-the-cloud-go-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Let the cloud go"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-05-clouds-leak-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Clouds leak"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-06-holds-your-data-down-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Holds your data down"},
+            {"src": "/creative/media/otto-posters/otto-concept-r6-07-server-room-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Server room"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-01-it-wont-talk-2160x2700.webp", "w": 1280, "h": 1600, "caption": "It wont talk"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-02-natural-selection-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Natural selection"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-03-locally-sourced-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Locally sourced"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-04-mind-your-own-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Mind your own"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-05-its-a-server-2160x2700.webp", "w": 1280, "h": 1600, "caption": "It's a server"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-06-tamed-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Tamed"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-07-knows-everything-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Knows everything"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-08-donor-you-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Donor you"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-09-beware-of-the-box-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Beware of the box"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-10a-mark-found-field-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Mark found field"},
+            {"src": "/creative/media/otto-posters/otto-concept-r7-10b-mark-found-frost-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Mark found frost"},
+            {"src": "/creative/media/otto-posters/otto-pro-translucent-row-2160x2700.webp", "w": 1280, "h": 1600, "caption": "Otto Pro, translucent"}
+        ],
+    },
+    {
+        id: 'otto-black-friday',
+        title: 'Otto Black Friday',
+        meta: 'Black Friday campaign for Otto, stills and motion',
+        section: 'Campaigns',
+        cover: '/creative/media/otto-black-friday/cover.webp',
+        items: [
+            {"type": "video", "src": "/creative/media/otto-black-friday/1-3.mp4", "poster": "/creative/media/otto-black-friday/1-3.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-black-friday/1-5.mp4", "poster": "/creative/media/otto-black-friday/1-5.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-black-friday/1-8.mp4", "poster": "/creative/media/otto-black-friday/1-8.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-black-friday/1-9.mp4", "poster": "/creative/media/otto-black-friday/1-9.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-black-friday/1-10.mp4", "poster": "/creative/media/otto-black-friday/1-10.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-black-friday/aa.mp4", "poster": "/creative/media/otto-black-friday/aa.webp", "w": 720, "h": 1280},
+            {"src": "/creative/media/otto-black-friday/1-1.webp", "w": 900, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-2.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-3.webp", "w": 1280, "h": 720},
+            {"src": "/creative/media/otto-black-friday/1-4.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-5.webp", "w": 720, "h": 1280},
+            {"src": "/creative/media/otto-black-friday/1-6.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-7.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-8.webp", "w": 720, "h": 1280},
+            {"src": "/creative/media/otto-black-friday/1-9.webp", "w": 1280, "h": 720},
+            {"src": "/creative/media/otto-black-friday/1-10.webp", "w": 1280, "h": 720},
+            {"src": "/creative/media/otto-black-friday/1-11.webp", "w": 900, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-12.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-13.webp", "w": 900, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-14.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-15.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-16.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-17.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/1-18.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/otto-pro-translucent-float-nocolor-2160x2700.webp", "w": 1280, "h": 1600},
+            {"src": "/creative/media/otto-black-friday/otto-pro-translucent-row-2160x2700.webp", "w": 1280, "h": 1600}
+        ],
+    },
+    {
+        id: 'otto-3d-renders',
+        title: 'Otto 3D renders',
+        meta: 'Product renders for Otto One and Otto Pro',
+        section: '3D renders',
+        cover: '/creative/media/otto-3d-renders/main-2.webp',
+        items: [
+            {"type": "video", "src": "/creative/media/otto-3d-renders/1-2.mp4", "poster": "/creative/media/otto-3d-renders/1-2.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-3d-renders/1-4.mp4", "poster": "/creative/media/otto-3d-renders/1-4.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-3d-renders/1-6.mp4", "poster": "/creative/media/otto-3d-renders/1-6.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-3d-renders/1-7.mp4", "poster": "/creative/media/otto-3d-renders/1-7.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-3d-renders/pro.mp4", "poster": "/creative/media/otto-3d-renders/pro.webp", "w": 1280, "h": 720},
+            {"src": "/creative/media/otto-3d-renders/main-2.webp", "w": 1424, "h": 1080},
+            {"src": "/creative/media/otto-3d-renders/main-3.webp", "w": 1080, "h": 1464},
+            {"src": "/creative/media/otto-3d-renders/main.webp", "w": 1080, "h": 1188},
+            {"src": "/creative/media/otto-3d-renders/otto-m01-topdown.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m02-hero34.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m03-lowangle.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m06-socgap.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m07-ram.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m08-ssd.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m11-fancooler.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m13-overhead45.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m15-proboard-straight.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m16-proboard-angled.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m17-procpu-macrostraight.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m18-procpu-macroangled.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m19-oneboard-straight.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m20-oneboard-angled.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m21-onecpu-macrostraight.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-m22-onecpu-macroangled.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-3d-renders/otto-s02-stackwhite.webp", "w": 1080, "h": 1448},
+            {"src": "/creative/media/otto-3d-renders/otto-s03-macrowhite.webp", "w": 1084, "h": 1080},
+            {"src": "/creative/media/otto-3d-renders/otto-s04-sideexplodewhite.webp", "w": 1600, "h": 1073},
+            {"src": "/creative/media/otto-3d-renders/otto-s05-pairstudio.webp", "w": 1296, "h": 1080},
+            {"src": "/creative/media/otto-3d-renders/otto-s06-floatingmodules.webp", "w": 1424, "h": 1080},
+            {"src": "/creative/media/otto-3d-renders/otto-s07-flatlayfront.webp", "w": 1600, "h": 887},
+            {"src": "/creative/media/otto-3d-renders/otto-s08-radialexplodewhite.webp", "w": 1080, "h": 1158},
+            {"src": "/creative/media/otto-3d-renders/v25-ssdlabel.webp", "w": 1400, "h": 933}
+        ],
+    },
+    {
+        id: 'otto-social-posts',
+        title: 'Otto social posts',
+        meta: 'Social posts for Otto',
+        section: 'Social',
+        cover: '/creative/media/otto-social-posts/cover.webp',
+        items: [
+            {"src": "/creative/media/otto-social-posts/01-agent-computer.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/02-inside.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/03-every-layer.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/04-ryzen-ai.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/05-memory.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/06-storage.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/07-stay-on.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/08-team.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/09-everything.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-social-posts/10-under-your-roof.webp", "w": 1080, "h": 1350}
+        ],
+    },
+    {
+        id: 'otto-marketing-pack',
+        title: 'Otto marketing pack',
+        meta: 'Motion posts and stills for Otto',
+        section: 'Social',
+        cover: '/creative/media/otto-marketing-pack/otto-post-05-zeromonth.webp',
+        items: [
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/agent-card-post.mp4", "poster": "/creative/media/otto-marketing-pack/agent-card-post.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/glass-logo-reveal.mp4", "poster": "/creative/media/otto-marketing-pack/glass-logo-reveal.webp", "w": 1080, "h": 1080},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-boot-9x16-30fps.mp4", "poster": "/creative/media/otto-marketing-pack/otto-boot-9x16-30fps.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-carousel-cover-white-v3.mp4", "poster": "/creative/media/otto-marketing-pack/otto-carousel-cover-white-v3.webp", "w": 1024, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-dashboard.mp4", "poster": "/creative/media/otto-marketing-pack/otto-dashboard.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-data-home.mp4", "poster": "/creative/media/otto-marketing-pack/otto-data-home.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-integrations.mp4", "poster": "/creative/media/otto-marketing-pack/otto-integrations.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-launch-ticket-1.mp4", "poster": "/creative/media/otto-marketing-pack/otto-launch-ticket-1.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/reply-5.mp4", "poster": "/creative/media/otto-marketing-pack/reply-5.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/teaser-1.mp4", "poster": "/creative/media/otto-marketing-pack/teaser-1.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/teaser-2.mp4", "poster": "/creative/media/otto-marketing-pack/teaser-2.webp", "w": 720, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-carousel-cover-black-v3.mp4", "poster": "/creative/media/otto-marketing-pack/otto-carousel-cover-black-v3.webp", "w": 1024, "h": 1280},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-post-02-clock.mp4", "poster": "/creative/media/otto-marketing-pack/otto-post-02-clock.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-post-03-accessdenied.mp4", "poster": "/creative/media/otto-marketing-pack/otto-post-03-accessdenied.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-post-04-tap.mp4", "poster": "/creative/media/otto-marketing-pack/otto-post-04-tap.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-post-06-notblocked.mp4", "poster": "/creative/media/otto-marketing-pack/otto-post-06-notblocked.webp", "w": 1280, "h": 720},
+            {"type": "video", "src": "/creative/media/otto-marketing-pack/otto-post-09-agentsatwork.mp4", "poster": "/creative/media/otto-marketing-pack/otto-post-09-agentsatwork.webp", "w": 1280, "h": 720},
+            {"src": "/creative/media/otto-marketing-pack/otto-coming-soon-1080x1350.webp", "w": 1080, "h": 1350},
+            {"src": "/creative/media/otto-marketing-pack/otto-post-05-zeromonth.webp", "w": 1600, "h": 900},
+            {"src": "/creative/media/otto-marketing-pack/otto-post-07-asksfirst.webp", "w": 1600, "h": 900},
+            {"src": "/creative/media/otto-marketing-pack/otto-post-08-macmini.webp", "w": 1600, "h": 900},
+            {"src": "/creative/media/otto-marketing-pack/otto-post-09-realdesks.webp", "w": 1600, "h": 900},
+            {"src": "/creative/media/otto-marketing-pack/otto-post-10-inbox.webp", "w": 1600, "h": 900}
         ],
     },
 ];

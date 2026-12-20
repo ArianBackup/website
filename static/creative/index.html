@@ -153,6 +153,18 @@ a { color: inherit; }
 .pics button { display: block; width: 100%; margin: 0 0 14px; break-inside: avoid; border-radius: 10px; overflow: hidden; cursor: zoom-in; background: #e2dfda; }
 .pics img { display: block; width: 100%; height: auto; transition: transform .25s; }
 .pics button:hover img { transform: scale(1.02); }
+.pics.dense { columns: 3 230px; }
+/* Sets of one shape read left to right, in their own order. */
+.pics.even { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; columns: auto; }
+.pics.even.dense { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.pics.even button { margin: 0; }
+.pics video { display: block; width: 100%; height: auto; background: #000; }
+.pics .clip { position: relative; }
+.cl-ic {
+    position: absolute; right: 8px; top: 8px; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    background: rgba(15,15,15,.62); pointer-events: none;
+}
+.cl-ic svg { width: 13px; height: 13px; margin-left: 2px; fill: #fff; }
 
 /* ---------- full screen picture viewer ---------- */
 .lb {
@@ -160,7 +172,9 @@ a { color: inherit; }
     background: rgba(8,8,8,.95); user-select: none; -webkit-user-select: none; touch-action: pan-y; font-family: var(--ui);
 }
 .lb[hidden] { display: none; }
-.lb img { max-width: calc(100vw - 140px); max-height: calc(100dvh - 96px); object-fit: contain; display: block; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lb img, .lb video { max-width: calc(100vw - 140px); max-height: calc(100dvh - 96px); object-fit: contain; display: block; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.lb img[hidden], .lb video[hidden] { display: none; }
+.lb video { background: #000; }
 .lbb {
     position: absolute; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
     background: rgba(255,255,255,.13); color: #fff; font-size: 28px; line-height: 1;
@@ -231,6 +245,12 @@ a { color: inherit; }
 .chan .nm { font-size: 15px; font-weight: 700; }
 .chan .sub { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
 .pill { padding: 6px 13px; border-radius: 16px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 600; }
+.vers { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 14px; }
+.vers[hidden] { display: none; }
+.vers .vl { font-size: 13px; font-weight: 700; margin-right: 3px; }
+.vers button { padding: 6px 13px; border-radius: 16px; background: #e4e1dc; font-family: var(--ui); font-size: 12.5px; font-weight: 600; }
+.vers button:hover { background: #d9d5cf; }
+.vers button.on { background: var(--ink); color: #fff; }
 .desc { margin-top: 14px; padding: 13px 15px 15px; border-radius: 12px; background: #e9e6e1; font-size: 14px; line-height: 1.5; }
 .desc .meta { font-weight: 700; margin-bottom: 8px; }
 .desc dl { display: grid; grid-template-columns: max-content 1fr; gap: 7px 18px; margin: 0; }
@@ -362,6 +382,17 @@ a { color: inherit; }
 .mi .ar { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
 .mf { height: 10px; background: linear-gradient(to bottom,#4282d6,#3a77d0); }
 
+/* ---------- embedded in the main portfolio's AriTube ---------- */
+html.embed body { background: var(--paper); }
+html.embed #desk, html.embed #taskbar, html.embed #menu, html.embed .tbar { display: none !important; }
+html.embed .win, html.embed .win.max {
+    left: 0; top: 0; width: 100%; height: 100%; translate: none; border: 0; border-radius: 0; box-shadow: none; animation: none;
+}
+html.embed .app { margin: 0; border: 0; }
+html.embed .head .homebtn, html.embed .head .full { display: none; }
+html.embed .head { padding: 0 18px; height: 0; overflow: hidden; border: 0; transition: none; }
+html.embed.in-project .head { height: auto; padding: 10px 18px 0; overflow: visible; }
+
 /* ---------- phones ---------- */
 @media (max-width: 760px), (max-height: 520px) {
     .win { left: 0; top: 0; width: 100%; height: calc(100% - var(--bar)); translate: none; border-radius: 0; border-width: 0; box-shadow: none; }
@@ -401,7 +432,11 @@ a { color: inherit; }
     .back { padding: 6px 12px; font-size: 12.5px; }
     .back .long { display: none; }
     .back .short { display: inline; }
-    .lb img { max-width: 100vw; max-height: calc(100dvh - 130px); box-shadow: none; }
+    .lb img, .lb video { max-width: 100vw; max-height: calc(100dvh - 130px); box-shadow: none; }
+    .pics.dense { columns: 2; column-gap: 10px; }
+    .pics.even { grid-template-columns: 1fr; }
+    .pics.even.dense { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .pics.dense button { margin-bottom: 10px; }
     #lbp, #lbn { top: auto; bottom: 10px; margin: 0; }
     .lbc { bottom: 26px; }
 }
@@ -478,6 +513,7 @@ a { color: inherit; }
                             </div>
                             <span class="pill" id="vtag"></span>
                         </div>
+                        <div class="vers" id="vers" hidden></div>
                         <div class="desc" id="desc">
                             <div class="dtext">
                                 <div class="meta" id="vmeta"></div>
@@ -499,6 +535,7 @@ a { color: inherit; }
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="Picture viewer">
     <img id="lbimg" alt="">
+    <video id="lbvid" controls playsinline hidden></video>
     <button class="lbb" id="lbx" type="button" aria-label="Close">✕</button>
     <button class="lbb" id="lbp" type="button" aria-label="Previous">‹</button>
     <button class="lbb" id="lbn" type="button" aria-label="Next">›</button>
@@ -528,6 +565,8 @@ a { color: inherit; }
 (function () {
     'use strict';
     var ADS = window.AF_ADS || [];
+    var EMBED = new URLSearchParams(location.search).get('embed') === '1';
+    if (EMBED) document.documentElement.classList.add('embed');
     var $ = function (id) { return document.getElementById(id); };
     var win = $('win'), player = $('player'), video = $('video');
     var ICON = {
@@ -605,12 +644,28 @@ a { color: inherit; }
 
     /* ---------- catalogue ---------- */
     var current = null, view = 'home';
-    function kind(ad) { return ad.type || (ad.images ? 'images' : 'video'); }
-    function imgSrc(i) { return typeof i === 'string' ? i : i.src; }
-    function coverOf(ad) { return ad.cover || ad.poster || (ad.images && ad.images.length ? imgSrc(ad.images[0]) : ''); }
+    // A project is either one film (src) or a set of stills and clips (items).
+    function kind(ad) { return (ad.items || ad.images) ? 'images' : 'video'; }
+    function itemsOf(ad) {
+        if (!ad._items) {
+            ad._items = (ad.items || ad.images || []).map(function (i) {
+                var it = typeof i === 'string' ? { src: i } : i;
+                if (!it.type) it.type = /\.(mp4|webm|mov)$/i.test(it.src) ? 'video' : 'image';
+                return it;
+            });
+        }
+        return ad._items;
+    }
+    function coverOf(ad) {
+        if (ad.cover || ad.poster) return ad.cover || ad.poster;
+        var first = itemsOf(ad)[0];
+        return first ? (first.type === 'video' ? first.poster || '' : first.src) : '';
+    }
+    function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
     function badge(ad) {
-        if (kind(ad) === 'images') { var n = (ad.images || []).length; return n + (n === 1 ? ' photo' : ' photos'); }
-        return ad.duration || '';
+        if (kind(ad) === 'video') return ad.duration || '';
+        var its = itemsOf(ad), v = its.filter(function (i) { return i.type === 'video'; }).length, im = its.length - v;
+        return [im ? plural(im, 'image', 'images') : '', v ? plural(v, 'clip', 'clips') : ''].filter(Boolean).join(' · ');
     }
     var PLAY_SVG = '<svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg>';
     var PICS_SVG = '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M5 17l5-6 4 4.5 2.5-3L19 17z"/><circle cx="15.5" cy="8.5" r="1.6"/></svg>';
@@ -637,10 +692,7 @@ a { color: inherit; }
 
     // Home: every project, big, under its section.
     function renderHome() {
-        var vids = ADS.filter(function (a) { return kind(a) === 'video'; }).length, pics = ADS.length - vids;
-        var parts = [];
-        if (vids) parts.push(vids + (vids === 1 ? ' video' : ' videos'));
-        if (pics) parts.push(pics + (pics === 1 ? ' picture project' : ' picture projects'));
+        var parts = [plural(ADS.length, 'project', 'projects'), plural(sections().length, 'section', 'sections')];
         $('home').innerHTML =
             '<div class="intro"><img src="/creative/img/avatar.jpg" alt=""><div><div class="nm">Arian Farhadi</div>' +
             '<div class="sub">' + esc(parts.join(' · ')) + '</div></div></div>' +
@@ -730,6 +782,7 @@ a { color: inherit; }
     }
     function stopVideo() {
         hideNext();
+        pauseClips();
         if (!video.paused) video.pause();
         exitFs();
     }
@@ -738,6 +791,7 @@ a { color: inherit; }
     function goHome(push) {
         stopVideo();
         view = 'home';
+        document.documentElement.classList.remove('in-project');
         $('home').hidden = false; $('watch').hidden = true; $('back').hidden = true;
         setTitle('AriTube');
         setUrl(null, push);
@@ -749,6 +803,7 @@ a { color: inherit; }
         var vid = kind(ad) === 'video';
         if (ad !== current || !vid) hideNext();
         view = 'project';
+        document.documentElement.classList.add('in-project');
         $('home').hidden = true; $('watch').hidden = false; $('back').hidden = false;
         if (ad !== current) {
             current = ad;
@@ -761,12 +816,25 @@ a { color: inherit; }
             } else {
                 stopVideo();
                 video.removeAttribute('src'); video.load();
-                $('pics').innerHTML = (ad.images || []).map(function (im, i) {
+                var its = itemsOf(ad);
+                $('pics').classList.toggle('dense', its.length > 16);
+                var ratios = its.map(function (i) { return i.w && i.h ? i.w / i.h : 0; });
+                var even = ratios.every(function (r) { return r && Math.abs(r - ratios[0]) / ratios[0] < 0.04; });
+                $('pics').classList.toggle('even', even);
+                $('pics').innerHTML = its.map(function (im, i) {
                     var w = im.w ? ' width="' + im.w + '" height="' + im.h + '"' : '';
-                    return '<button type="button" data-i="' + i + '" aria-label="View picture ' + (i + 1) + '">' +
-                        '<img src="' + esc(imgSrc(im)) + '" alt="' + esc(im.caption || '') + '"' + w + ' loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"></button>';
+                    if (im.type === 'video') {
+                        // Clips loop silently in place; opening one plays it with sound.
+                        return '<button class="clip" type="button" data-i="' + i + '" aria-label="Play clip ' + (i + 1) + '">' +
+                            '<video src="' + esc(im.src) + '"' + (im.poster ? ' poster="' + esc(im.poster) + '"' : '') + w +
+                            ' muted loop playsinline webkit-playsinline preload="none"></video><span class="cl-ic">' + PLAY_SVG + '</span></button>';
+                    }
+                    return '<button type="button" data-i="' + i + '" aria-label="View image ' + (i + 1) + '">' +
+                        '<img src="' + esc(im.src) + '" alt="' + esc(im.caption || '') + '"' + w + ' loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async"></button>';
                 }).join('');
+                watchClips();
             }
+            renderVersions(ad);
             $('player').hidden = !vid;
             $('pics').hidden = vid;
             $('vtitle').textContent = ad.title;
@@ -785,6 +853,27 @@ a { color: inherit; }
         if (vid && opts.play) video.play().catch(function () {});
     }
 
+    // Alternate cuts of one film (another music track, say): switch in place.
+    function renderVersions(ad) {
+        var vs = (kind(ad) === 'video' && ad.versions) || [];
+        $('vers').hidden = vs.length < 2;
+        $('vers').innerHTML = vs.length < 2 ? '' : '<span class="vl">' + esc(ad.versionsLabel || 'Versions') + '</span>' +
+            vs.map(function (v, i) { return '<button type="button" data-i="' + i + '"' + (i === 0 ? ' class="on"' : '') + '>' + esc(v.label) + '</button>'; }).join('');
+    }
+    $('vers').onclick = function (e) {
+        var b = e.target.closest('button');
+        if (!b || b.classList.contains('on') || !current || !current.versions) return;
+        var v = current.versions[+b.getAttribute('data-i')], t = video.currentTime, playing = !video.paused;
+        this.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        hideNext();
+        video.src = v.src;
+        video.addEventListener('loadedmetadata', function once() {
+            video.removeEventListener('loadedmetadata', once);
+            try { video.currentTime = Math.min(t, (video.duration || t) - 0.2); } catch (err) { /* ignore */ }
+            if (playing) video.play().catch(function () {});
+        });
+    };
+
     $('back').onclick = function () { goHome(true); };
     $('homebtn').onclick = function () { if (view !== 'home') goHome(true); };
     window.addEventListener('popstate', function () {
@@ -793,22 +882,53 @@ a { color: inherit; }
         if (ad) openProject(ad, { play: false, push: false }); else goHome(false);
     });
 
-    /* ---------- picture viewer ---------- */
+    /* ---------- clips in the grid ---------- */
+    // Only the clips on screen play, so a long set does not pull every file at once.
+    var clipIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+            if (e.isIntersecting && $('lb').hidden) e.target.play().catch(function () {});
+            else e.target.pause();
+        });
+    }, { root: $('scroller'), threshold: 0.3 }) : null;
+    function watchClips() {
+        if (!clipIO) return;
+        clipIO.disconnect();
+        $('pics').querySelectorAll('video').forEach(function (v) { clipIO.observe(v); });
+    }
+    function pauseClips() { $('pics').querySelectorAll('video').forEach(function (v) { v.pause(); }); }
+
+    /* ---------- full screen viewer ---------- */
     var lbI = 0;
     function lbShow(i) {
-        var ims = (current && current.images) || [];
+        var ims = current ? itemsOf(current) : [];
         if (!ims.length) return;
         lbI = (i + ims.length) % ims.length;
-        var im = ims[lbI];
-        $('lbimg').src = imgSrc(im);
-        $('lbimg').alt = im.caption || '';
+        var im = ims[lbI], v = $('lbvid'), isVid = im.type === 'video';
+        $('lbimg').hidden = isVid; v.hidden = !isVid;
+        if (isVid) {
+            v.poster = im.poster || '';
+            v.src = im.src; v.muted = false;
+            v.play().catch(function () {});
+        } else {
+            v.pause(); v.removeAttribute('src'); v.load();
+            $('lbimg').src = im.src;
+            $('lbimg').alt = im.caption || '';
+        }
         $('lbc').textContent = (im.caption ? im.caption + '  ·  ' : '') + (lbI + 1) + ' / ' + ims.length;
         $('lbp').hidden = $('lbn').hidden = ims.length < 2;
-        // Warm the neighbours so stepping through feels instant.
-        [lbI + 1, lbI - 1].forEach(function (j) { var n = ims[(j + ims.length) % ims.length]; if (n) (new Image()).src = imgSrc(n); });
+        // Warm the neighbouring stills so stepping through feels instant.
+        [lbI + 1, lbI - 1].forEach(function (j) {
+            var n = ims[(j + ims.length) % ims.length];
+            if (n && n.type !== 'video') (new Image()).src = n.src;
+        });
     }
-    function openLb(i) { $('lb').hidden = false; lbShow(i); }
-    function closeLb() { $('lb').hidden = true; }
+    function openLb(i) { pauseClips(); $('lb').hidden = false; lbShow(i); }
+    function closeLb() {
+        if ($('lb').hidden) return;
+        $('lb').hidden = true;
+        var v = $('lbvid'); v.pause(); v.removeAttribute('src'); v.load();
+        watchClips();
+    }
     $('pics').onclick = function (e) { var b = e.target.closest('button'); if (b) openLb(+b.getAttribute('data-i')); };
     $('lbx').onclick = closeLb;
     $('lbp').onclick = function (e) { e.stopPropagation(); lbShow(lbI - 1); };
@@ -956,8 +1076,9 @@ a { color: inherit; }
         var want = byId(new URLSearchParams(location.search).get('v'));
         if (want) openProject(want, { play: false, push: false }); else goHome(false);
     }
-    // The desktop settles first, then AriTube opens by itself.
-    setTimeout(openWin, 750);
+    // The desktop settles first, then AriTube opens by itself. Embedded, there
+    // is no desktop: the window is the page.
+    if (EMBED) { win.hidden = false; state = 'open'; } else setTimeout(openWin, 750);
 })();
 </script>
 </body>
